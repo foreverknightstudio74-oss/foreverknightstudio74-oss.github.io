@@ -164,6 +164,20 @@
     ["الشركة / البراند","Company / brand"],
     ["Brand Identity","هوية بصرية"],["Social Media Design","تصميم سوشيال ميديا"],["Website / Landing Page","موقع إلكتروني / صفحة هبوط"],["E-commerce","متجر إلكتروني"],["CV & Documents","سيرة ذاتية ومستندات"],["Custom Digital Project","مشروع رقمي مخصص"],
     ["Under $100","أقل من 100 دولار"],["$100–$300","100–300 دولار"],["$300–$700","300–700 دولار"],["$700+","أكثر من 700 دولار"],["Not sure yet","لم أحدد بعد"],
+    ["السلة والحساب شغالين","Cart and totals update live"],
+    ["عن أحمد أسامة أبو السعود ومبادئ العمل في Forever Knight Studio.","About Ahmed Osama and the working principles of Forever Knight Studio."],
+    ["معرض تجريبي متكامل لمشاريع التصميم والتجارة الإلكترونية والسير الذاتية.","A portfolio of design, e-commerce, and résumé demonstrations."],
+    ["نماذج تفاعلية وتجارب تصميم من Forever Knight Studio.","Interactive concepts and design experiences by Forever Knight Studio."],
+    ["نماذج الأعمال | Forever Knight Studio","Selected Work | Forever Knight Studio"],
+    ["نماذج تفاعلية | Forever Knight Studio","Interactive Demos | Forever Knight Studio"],
+    ["CV نموذجي | Forever Knight Studio","CV Sample | Forever Knight Studio"],
+    ["NOURA | متجر نباتات وهدايا","NOURA | Plants & Gifts"],
+    ["عن أحمد أسامة أبو السعود ومبادئ العمل في Forever Knight Studio.","About Ahmed Osama and the working principles of Forever Knight Studio."],
+    ["Forever Knight Studio — digital design, brand identity and web experiences.","Forever Knight Studio — design, brand identity, and digital experiences for growing businesses."],
+    ["Forever Knight Studio: تصميم هويات ومواقع وتجارب رقمية من أحمد أسامة أبو السعود.","Forever Knight Studio: Brand identities, websites, and digital experiences by Ahmed Osama."],
+    ["تجارب تصميم رقمية من Forever Knight Studio.","Digital design experiences by Forever Knight Studio."],
+    ["سيرة ذاتية تصميمية لشخصية افتراضية؛ المحتوى للتوضيح فقط.","A résumé design for a fictional persona; content is for demonstration only."],
+    ["FOREVER KNIGHT STUDIO · نموذج مطعم تجريبي","FOREVER KNIGHT STUDIO · Restaurant demo"],
   ];
   const arToEn = Object.fromEntries(pairs);
   const enToAr = {};
