@@ -3,7 +3,7 @@
    GitHub itself does not offer a live public site visitor counter. */
 (function () {
   "use strict";
-  var host = "foreverknightstudio74.goatcounter.com";
+  var host = ""; // Set this to your GoatCounter site host after creating an account.
   if (!host || host.indexOf("YOUR-SITE") >= 0) return;
   var script = document.createElement("script");
   script.async = true;
