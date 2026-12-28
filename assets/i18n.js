@@ -103,9 +103,7 @@
     ["تم استلام طلبك بنجاح. شكرًا لثقتك بنا!","Your inquiry was submitted successfully. Thank you for reaching out!"],["تعذر الإرسال الآن. حاول مرة أخرى.","We couldn't submit the form. Please try again."],["حدث خطأ في الاتصال. حاول مرة أخرى.","A connection error occurred. Please try again."],
     ["لن يتم تحصيل أي مبلغ من خلال هذا النموذج. إرسال الطلب لا يعني بدء التنفيذ أو الموافقة على عرض سعر.","No payment is collected through this form. Submitting an inquiry does not start work or confirm a quote."],
     ["احكي لنا عن مشروعك.","Tell us about your project."],["املأ التفاصيل الأساسية وسنراجع طلبك ونتواصل معك عبر البريد.","Share the key details. We will review your inquiry and reply by email."],
-    ["ابدأ مشروعك ↗","Start a project ↗"],["ابدأ مشروعك","Start a project"],["طلب مشروع","Project inquiry"],["تواصل","Contact"],["تابعنا على إنستجرام","Follow us on Instagram"]
-  ];
-
+    ["ابدأ مشروعك ↗","Start a project ↗"],["ابدأ مشروعك","Start a project"],["طلب مشروع","Project inquiry"],["تواصل","Contact"],["تابعنا على إنستجرام","Follow us on Instagram"],
     ["Forever Knight Studio | أحمد أسامة","Forever Knight Studio | Ahmed Osama"],
     ["عنّي","About"],["الخدمات","Services"],["الأعمال","Portfolio"],["تواصل","Contact"],
     ["الأمثلة الظاهرة في المعرض دراسات عرض تجريبية من إعداد الاستوديو.","The portfolio examples are demonstration concepts created by the studio."],
