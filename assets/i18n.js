@@ -182,6 +182,8 @@
     ["متجر تجريبي لنباتات وهدايا من Forever Knight Studio.","A demo plants and gifts shop by Forever Knight Studio."],
     ["دراسة تصميم تجريبية لموقع مطعم من Forever Knight Studio.","A restaurant website design concept by Forever Knight Studio."],
     ["نموذج سيرة ذاتية افتراضي من Forever Knight Studio.","A fictional résumé design sample by Forever Knight Studio."],
+    ["البريد الإلكتروني ↗","Email us ↗"],["إنستجرام ↗","Instagram ↗"],["افتح صفحة التواصل ↗","Open contact page ↗"],["قولّي فكرتك وأنا أرتّبها معاك.","Tell me your idea and let's shape it."],["اكتب تفاصيل المشروع في صفحة التواصل المخصصة.","Share your project details on our dedicated contact page."],["البريد الإلكتروني","Email"],["تواصل معنا | Forever Knight Studio","Contact | Forever Knight Studio"],["أوافق على التواصل معي بخصوص هذا الطلب.","I agree to be contacted about this inquiry."],["الخدمة المطلوبة *","Service required *"],["اسم الشركة / البراند","Company / brand"],["اسمك","Your name"],["اختياري","Optional"],["مثال: خلال 3 أسابيع","e.g. within 3 weeks"],["اكتب الفكرة والجمهور المستهدف وأي تفاصيل مهمة...","Describe your idea, audience, and any important details..."],["احكي لنا عن المشروع والنتيجة التي تريدها *","Tell us about your project and desired outcome *"],["احكي لنا عن مشروعك.","Tell us about your project."],["املأ التفاصيل التالية وسنراجع طلبك ونتواصل معك عبر البريد الإلكتروني.","Share the details below. We will review your inquiry and reply by email."],["إرسال الطلب ↗","Send inquiry ↗"],["إرسال طلب المشروع ↗","Send project inquiry ↗"],["جارٍ الإرسال…","Sending…"],["تم الإرسال ✓","Sent ✓"],["تم استلام طلبك بنجاح. شكرًا لثقتك بنا!","Your inquiry was submitted successfully. Thank you for reaching out!"],["تعذر إرسال الطلب. حاول مرة أخرى.","Unable to submit. Please try again."],["خطأ في الاتصال. حاول مرة أخرى.","Connection error. Please try again."],["إرسال الطلب مجاني ولا يعني بدء التنفيذ أو الموافقة على عرض سعر.","Submitting is free and does not start work or confirm a quote."],["افتح صفحة التواصل ↗","Open contact page ↗"],
+    ["من نحن | Forever Knight Studio","About | Forever Knight Studio"],["الصفحة الرئيسية","Home"],["اختر طريقة التواصل المناسبة ليك.","Choose the best way to contact the studio."],["قولّي فكرتك وأنا أرتّبها معاك.","Tell us about your project and let's shape it."],["اكتب تفاصيل المشروع في صفحة التواصل المخصصة.","Share your project details on our dedicated contact page."],["البريد الإلكتروني ↗","Email us ↗"],["إنستجرام ↗","Instagram ↗"],["البريد الإلكتروني","Email"],["تواصل معنا | Forever Knight Studio","Contact | Forever Knight Studio"],["موقع إلكتروني / صفحة هبوط","Website / Landing Page"],["هوية بصرية","Brand Identity"],["سيرة ذاتية ومستندات","CV & Documents"],["مشروع رقمي مخصص","Custom Digital Project"],["تصميم سوشيال ميديا","Social Media Design"],["متجر إلكتروني","E-commerce"],["أقل من 100 دولار","Under $100"],["100–300 دولار","$100–$300"],["300–700 دولار","$300–$700"],["أكثر من 700 دولار","$700+"],["لم أحدد بعد","Not sure yet"],
   ];
   const arToEn = Object.fromEntries(pairs);
   const enToAr = {};
@@ -189,6 +191,8 @@
   const byLang = { en: arToEn, ar: enToAr };
   let lang = "ar";
   try { lang = localStorage.getItem("fks-language") || document.documentElement.lang || "ar"; } catch (_) {}
+  const originalTextNodes = new WeakMap();
+  const originalAttributes = new WeakMap();
   if (lang !== "en") lang = "ar";
   function translateValue(value, map) {
     if (!value) return value;
@@ -207,11 +211,22 @@
     });
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(node => { node.nodeValue = translateValue(node.nodeValue, map); });
+    nodes.forEach(node => {
+      if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+      const original = originalTextNodes.get(node);
+      node.nodeValue = translateValue(original, map);
+    });
     root.querySelectorAll("*").forEach(el => {
       ["placeholder","title","aria-label","alt"].forEach(attr => {
-        if (el.hasAttribute(attr)) el.setAttribute(attr, translateValue(el.getAttribute(attr), map));
+        if (!el.hasAttribute(attr)) return;
+        if (!originalAttributes.has(el)) originalAttributes.set(el, {});
+        const values = originalAttributes.get(el);
+        if (!(attr in values)) values[attr] = el.getAttribute(attr);
+        el.setAttribute(attr, translateValue(values[attr], map));
       });
+    });
+    root.querySelectorAll("[data-fks-ar][data-fks-en]").forEach(el => {
+      el.textContent = lang === "ar" ? el.getAttribute("data-fks-ar") : el.getAttribute("data-fks-en");
     });
   }
   function setLanguage(next) {
@@ -234,6 +249,9 @@
     document.title = translateValue(document.title, titleMap);
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = translateValue(description.content, titleMap);
+    document.querySelectorAll(".fks-footer-actions a").forEach(el => {
+      if (el.hasAttribute("data-fks-ar")) el.textContent = lang === "ar" ? el.getAttribute("data-fks-ar") : el.getAttribute("data-fks-en");
+    });
   }
   const host = document.querySelector("header.nav, header.top, .nav, .top, header");
   if (host && !document.getElementById("fks-language-switch")) {
@@ -246,13 +264,8 @@
     host.appendChild(button);
   }
   const observer = new MutationObserver(records => {
-    const map = byLang[lang];
-    records.forEach(record => {
-      record.addedNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) node.nodeValue = translateValue(node.nodeValue, map);
-        else if (node.nodeType === Node.ELEMENT_NODE) translateElementTree(node, map);
-      });
-    });
+    const relevant = records.some(record => record.target.id !== "fks-language-switch" && !record.target.closest?.(".fks-language-switch"));
+    if (relevant) translateElementTree(document.body, byLang[lang]);
   });
   observer.observe(document.body, {childList:true,subtree:true});
   setLanguage(lang);
