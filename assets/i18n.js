@@ -163,6 +163,10 @@
     ["زر الطباعة يفتحها كصفحة جاهزة للطباعة أو الحفظ PDF.","The print button opens a print-ready page that can be saved as PDF."],
     ["ج.م","EGP"],["الإجمالي","Total"],["احكي لنا عن مشروعك.","Tell us about your project."],
     ["Forever Knight Studio | أحمد أسامة","Forever Knight Studio | Ahmed Osama"],
+    ["الشركة / البراند","Company / brand"],
+    ["Brand Identity","هوية بصرية"],["Social Media Design","تصميم سوشيال ميديا"],["Website / Landing Page","موقع إلكتروني / صفحة هبوط"],["E-commerce","متجر إلكتروني"],["CV & Documents","سيرة ذاتية ومستندات"],["Custom Digital Project","مشروع رقمي مخصص"],
+    ["Under $100","أقل من 100 دولار"],["$100–$300","100–300 دولار"],["$300–$700","300–700 دولار"],["$700+","أكثر من 700 دولار"],["Not sure yet","لم أحدد بعد"],
+  ];
   const arToEn = Object.fromEntries(pairs);
   const enToAr = {};
   for (const [ar, en] of pairs) if (!(en in enToAr)) enToAr[en] = ar;
