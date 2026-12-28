@@ -178,6 +178,10 @@
     ["تجارب تصميم رقمية من Forever Knight Studio.","Digital design experiences by Forever Knight Studio."],
     ["سيرة ذاتية تصميمية لشخصية افتراضية؛ المحتوى للتوضيح فقط.","A résumé design for a fictional persona; content is for demonstration only."],
     ["FOREVER KNIGHT STUDIO · نموذج مطعم تجريبي","FOREVER KNIGHT STUDIO · Restaurant demo"],
+    ["نماذج تفاعلية للإعلانات والسير الذاتية والقوائم وصفحات المواقع من إعداد Forever Knight Studio.","Interactive demonstrations for ads, résumés, menus, and websites by Forever Knight Studio."],
+    ["متجر تجريبي لنباتات وهدايا من Forever Knight Studio.","A demo plants and gifts shop by Forever Knight Studio."],
+    ["دراسة تصميم تجريبية لموقع مطعم من Forever Knight Studio.","A restaurant website design concept by Forever Knight Studio."],
+    ["نموذج سيرة ذاتية افتراضي من Forever Knight Studio.","A fictional résumé design sample by Forever Knight Studio."],
   ];
   const arToEn = Object.fromEntries(pairs);
   const enToAr = {};
