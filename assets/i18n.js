@@ -189,6 +189,8 @@
   const byLang = { en: arToEn, ar: enToAr };
   let lang = "ar";
   try { lang = localStorage.getItem("fks-language") || document.documentElement.lang || "ar"; } catch (_) {}
+  const originalTextNodes = new WeakMap();
+  const originalAttributes = new WeakMap();
   if (lang !== "en") lang = "ar";
   function translateValue(value, map) {
     if (!value) return value;
@@ -207,10 +209,18 @@
     });
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(node => { node.nodeValue = translateValue(node.nodeValue, map); });
+    nodes.forEach(node => {
+      if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+      const original = originalTextNodes.get(node);
+      node.nodeValue = translateValue(original, map);
+    });
     root.querySelectorAll("*").forEach(el => {
       ["placeholder","title","aria-label","alt"].forEach(attr => {
-        if (el.hasAttribute(attr)) el.setAttribute(attr, translateValue(el.getAttribute(attr), map));
+        if (!el.hasAttribute(attr)) return;
+        if (!originalAttributes.has(el)) originalAttributes.set(el, {});
+        const values = originalAttributes.get(el);
+        if (!(attr in values)) values[attr] = el.getAttribute(attr);
+        el.setAttribute(attr, translateValue(values[attr], map));
       });
     });
     root.querySelectorAll("[data-fks-ar][data-fks-en]").forEach(el => {
@@ -252,13 +262,8 @@
     host.appendChild(button);
   }
   const observer = new MutationObserver(records => {
-    const map = byLang[lang];
-    records.forEach(record => {
-      record.addedNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) node.nodeValue = translateValue(node.nodeValue, map);
-        else if (node.nodeType === Node.ELEMENT_NODE) translateElementTree(node, map);
-      });
-    });
+    const relevant = records.some(record => record.target.id !== "fks-language-switch" && !record.target.closest?.(".fks-language-switch"));
+    if (relevant) translateElementTree(document.body, byLang[lang]);
   });
   observer.observe(document.body, {childList:true,subtree:true});
   setLanguage(lang);
