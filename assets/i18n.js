@@ -213,6 +213,9 @@
         if (el.hasAttribute(attr)) el.setAttribute(attr, translateValue(el.getAttribute(attr), map));
       });
     });
+    root.querySelectorAll("[data-fks-ar][data-fks-en]").forEach(el => {
+      el.textContent = lang === "ar" ? el.getAttribute("data-fks-ar") : el.getAttribute("data-fks-en");
+    });
   }
   function setLanguage(next) {
     lang = next;
@@ -234,6 +237,9 @@
     document.title = translateValue(document.title, titleMap);
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = translateValue(description.content, titleMap);
+    document.querySelectorAll(".fks-footer-actions a").forEach(el => {
+      if (el.hasAttribute("data-fks-ar")) el.textContent = lang === "ar" ? el.getAttribute("data-fks-ar") : el.getAttribute("data-fks-en");
+    });
   }
   const host = document.querySelector("header.nav, header.top, .nav, .top, header");
   if (host && !document.getElementById("fks-language-switch")) {
